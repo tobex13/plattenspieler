@@ -44,18 +44,20 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
     repeating-radial-gradient(circle,#0d0d0f 0 1.1px,#19191c 1.1px 2.3px);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
 #lbl{position:absolute;inset:33.33%;border-radius:50%;background:#2a2a2e center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.6)}
+#lbl .lring{position:absolute;inset:0;width:100%;height:100%}
 #lbl::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 8%,rgba(0,0,0,.25) 9%,transparent 11%)}
 #spindle{position:absolute;left:50%;top:50%;width:2.4%;height:2.4%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9a9aa0 55%,#4a4a50);box-shadow:0 1px 3px rgba(0,0,0,.8);z-index:2}
 #sheen{position:absolute;left:5.5%;top:5.921%;width:67%;height:88.158%;border-radius:50%;pointer-events:none;
   -webkit-mask:radial-gradient(circle,#000 0 89.4%,transparent 89.6%);mask:radial-gradient(circle,#000 0 89.4%,transparent 89.6%);
   background:conic-gradient(from 300deg,transparent 0 8deg,rgba(255,255,255,.13) 20deg,rgba(255,255,255,.03) 34deg,transparent 46deg 180deg,rgba(255,255,255,.09) 200deg,rgba(255,255,255,.02) 214deg,transparent 226deg)}
-#armhit{cursor:grab;touch-action:none}
+#armsvg{pointer-events:none}#armhit{cursor:grab;touch-action:none;pointer-events:stroke}
 #tt.drag #armhit{cursor:grabbing}
 .btn3d{cursor:pointer}
 .btn3d:active rect.cap{transform:translateY(2px)}
 #lamp{transition:opacity .6s}
 .playing #lamp{opacity:1!important}
-#ledOn{transition:opacity .3s}.playing #ledOn{opacity:1!important}
+#basesvg .btn3d{pointer-events:all}
+#cueLever{transition:transform .25s}
 
 /* Info-Zeile */
 #info{width:min(100%,1150px);display:flex;align-items:center;gap:14px;margin-top:22px;flex:none}
@@ -144,44 +146,70 @@ a{color:var(--ink)}
 <div id="main">
   <div id="tt">
     <!-- Gehäuse und feste Teile -->
-    <svg viewBox="0 0 1000 760" aria-hidden="true">
+    <svg viewBox="0 0 1000 760" id="basesvg">
       <defs>
-        <linearGradient id="gPl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232327"/><stop offset=".55" stop-color="#161619"/><stop offset="1" stop-color="#101012"/></linearGradient>
+        <linearGradient id="gPl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25252a"/><stop offset=".55" stop-color="#17171a"/><stop offset="1" stop-color="#0f0f11"/></linearGradient>
         <linearGradient id="gAlu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f2f4"/><stop offset=".45" stop-color="#a9a9b0"/><stop offset=".7" stop-color="#d6d6db"/><stop offset="1" stop-color="#8c8c93"/></linearGradient>
-        <linearGradient id="gKey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3f"/><stop offset="1" stop-color="#202023"/></linearGradient>
+        <linearGradient id="gKey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c3c41"/><stop offset="1" stop-color="#1f1f22"/></linearGradient>
         <radialGradient id="gWell"><stop offset=".9" stop-color="#000" stop-opacity=".65"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
         <radialGradient id="gLamp"><stop offset="0" stop-color="#ff6a4d" stop-opacity=".9"/><stop offset="1" stop-color="#ff3a1d" stop-opacity="0"/></radialGradient>
         <radialGradient id="gKnob" cx=".35" cy=".3"><stop offset="0" stop-color="#fafafa"/><stop offset=".6" stop-color="#a5a5ac"/><stop offset="1" stop-color="#5d5d63"/></radialGradient>
+        <linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <pattern id="pBrush" width="6" height="760" patternUnits="userSpaceOnUse"><rect width="6" height="760" fill="none"/><path d="M1 0v760" stroke="#fff" stroke-opacity=".018" stroke-width="1"/><path d="M4 0v760" stroke="#000" stroke-opacity=".05" stroke-width="1"/></pattern>
+        <g id="screw"><circle r="6" fill="#0b0b0c"/><circle r="4.5" fill="url(#gKnob)"/><path d="M-3 -1.5L3 1.5" stroke="#333" stroke-width="1.4"/></g>
       </defs>
+      <!-- Gehäuse -->
       <rect x="0" y="0" width="1000" height="760" rx="30" fill="url(#gPl)"/>
-      <rect x="1.5" y="1.5" width="997" height="757" rx="29" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="3"/>
-      <rect x="8" y="8" width="984" height="744" rx="24" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="2"/>
+      <rect x="0" y="0" width="1000" height="760" rx="30" fill="url(#pBrush)"/>
+      <rect x="0" y="0" width="1000" height="760" rx="30" fill="url(#gSheen)"/>
+      <rect x="1.5" y="1.5" width="997" height="757" rx="29" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/>
+      <rect x="8" y="8" width="984" height="744" rx="24" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="2"/>
+      <!-- Scharniere der Staubschutzhaube -->
+      <rect x="120" y="-6" width="90" height="20" rx="4" fill="#0c0c0d"/><rect x="128" y="-4" width="74" height="12" rx="3" fill="#2a2a2e"/>
+      <rect x="560" y="-6" width="90" height="20" rx="4" fill="#0c0c0d"/><rect x="568" y="-4" width="74" height="12" rx="3" fill="#2a2a2e"/>
+      <use href="#screw" x="26" y="26"/><use href="#screw" x="974" y="26"/><use href="#screw" x="974" y="734"/><use href="#screw" x="26" y="734"/>
       <circle cx="390" cy="380" r="352" fill="url(#gWell)"/>
       <!-- Stroboskop-Lampe -->
       <circle cx="78" cy="600" r="70" fill="url(#gLamp)" id="lamp" opacity="0"/>
       <circle cx="78" cy="600" r="17" fill="url(#gKnob)"/><circle cx="78" cy="600" r="9" fill="#2a1512"/>
-      <!-- Start/Stop und Geschwindigkeit -->
-      <g class="btn3d" id="startBtn"><rect x="30" y="664" width="120" height="64" rx="8" fill="#0b0b0c"/><rect class="cap" x="34" y="667" width="112" height="57" rx="6" fill="url(#gKey)" stroke="rgba(255,255,255,.08)"/>
-        <text x="90" y="701" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#8e8e95" letter-spacing="1.5">START·STOP</text></g>
-      <g id="spd" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#8e8e95" text-anchor="middle">
-        <rect x="170" y="688" width="56" height="40" rx="6" fill="url(#gKey)" stroke="rgba(255,255,255,.08)"/><text x="198" y="713">33</text>
-        <rect x="236" y="688" width="56" height="40" rx="6" fill="url(#gKey)" stroke="rgba(255,255,255,.08)"/><text x="264" y="713">45</text>
-        <circle cx="198" cy="676" r="3.5" fill="#3b1a14"/><circle id="ledOn" cx="198" cy="676" r="3.5" fill="#ff4b2b" opacity="0"/>
-        <circle cx="264" cy="676" r="3.5" fill="#3b1a14"/></g>
+      <g font-family="Manrope,sans-serif" font-weight="800" fill="#7c7c83" letter-spacing="1.4" text-anchor="middle" font-size="11">
+        <!-- Start/Stop -->
+        <g class="btn3d" id="startBtn"><rect x="30" y="664" width="120" height="64" rx="8" fill="#0b0b0c"/><rect class="cap" x="34" y="667" width="112" height="57" rx="6" fill="url(#gKey)" stroke="rgba(255,255,255,.08)"/>
+          <text x="90" y="700" font-size="13">START·STOP</text></g>
+        <!-- 33 / 45: Tellerdrehzahl -->
+        <g class="btn3d" id="b33"><rect class="cap" x="170" y="688" width="56" height="40" rx="6" fill="url(#gKey)" stroke="rgba(255,255,255,.08)"/><text x="202" y="714" font-size="14">33</text></g>
+        <g class="btn3d" id="b45"><rect class="cap" x="236" y="688" width="56" height="40" rx="6" fill="url(#gKey)" stroke="rgba(255,255,255,.08)"/><text x="268" y="714" font-size="14">45</text></g>
+        <circle cx="181" cy="699" r="3" fill="#3b1a14" pointer-events="none"/><circle id="led33" cx="181" cy="699" r="3" fill="#ff4b2b" opacity="0" pointer-events="none"/>
+        <circle cx="247" cy="699" r="3" fill="#3b1a14" pointer-events="none"/><circle id="led45" cx="247" cy="699" r="3" fill="#ff4b2b" opacity="0" pointer-events="none"/>
+        <text x="231" y="745" font-size="9" fill="#55555b">RPM</text>
+        <!-- Shuffle-Drehknopf -->
+        <g class="btn3d" id="shuf"><circle cx="922" cy="92" r="30" fill="transparent"/><circle cx="922" cy="92" r="25" fill="#0c0c0d"/><circle cx="922" cy="92" r="21" fill="url(#gKnob)"/>
+          <g id="shufMark" transform="rotate(-40 922 92)"><path d="M922 75v10" stroke="#2a2a2e" stroke-width="3.5" stroke-linecap="round"/></g></g>
+        <circle id="shufLed" cx="954" cy="70" r="3.5" fill="#163b1a"/>
+        <text x="922" y="136" font-size="10">SHUFFLE</text>
+        <!-- Cue-Hebel -->
+        <g class="btn3d" id="cue"><rect x="886" y="160" width="58" height="46" fill="transparent"/><rect x="896" y="178" width="38" height="16" rx="4" fill="url(#gAlu)"/>
+          <rect id="cueLever" x="908" y="164" width="12" height="18" rx="3" fill="#2a2a2e"/></g>
+        <text x="915" y="222" font-size="10">CUE</text>
+        <!-- Lautstärke-Regler -->
+        <text x="940" y="312" font-size="10">VOLUME</text>
+        <rect x="932" y="330" width="16" height="340" rx="8" fill="#08080a"/>
+        <g stroke="rgba(255,255,255,.22)" stroke-width="2"><path d="M906 345h14M906 384h10M906 422h10M906 461h10M906 500h14M906 539h10M906 578h10M906 616h10M906 655h14"/></g>
+        <text x="900" y="350" font-size="12" text-anchor="end">+</text><text x="900" y="660" font-size="12" text-anchor="end">−</text>
+        <g id="vol" style="cursor:grab;touch-action:none"><rect x="890" y="320" width="90" height="360" fill="transparent"/>
+          <g id="volKnob" transform="translate(0 0)"><rect x="912" y="488" width="56" height="26" rx="4" fill="#0b0b0c"/><rect x="914" y="488" width="52" height="24" rx="4" fill="url(#gAlu)"/><path d="M918 500h44" stroke="rgba(0,0,0,.35)" stroke-width="2"/></g></g>
+        <circle cx="940" cy="700" r="4" fill="#163b1a"/><circle id="pwrLed" cx="940" cy="700" r="4" fill="#38ff6a" opacity=".85"/>
+      </g>
       <!-- Tonarm-Basis -->
       <circle cx="820" cy="110" r="70" fill="#0c0c0d"/><circle cx="820" cy="110" r="64" fill="url(#gAlu)"/><circle cx="820" cy="110" r="50" fill="#1b1b1e"/><circle cx="820" cy="110" r="50" fill="none" stroke="rgba(255,255,255,.12)"/>
-      <circle cx="922" cy="92" r="25" fill="#0c0c0d"/><circle cx="922" cy="92" r="21" fill="url(#gKnob)"/><path d="M922 76v10" stroke="#333" stroke-width="3" stroke-linecap="round"/>
-      <rect x="896" y="178" width="38" height="16" rx="4" fill="url(#gAlu)"/><rect x="908" y="166" width="12" height="16" rx="3" fill="#2a2a2e"/>
+      <g stroke="rgba(255,255,255,.35)" stroke-width="1.5"><path d="M820 46v6M865 65l-4 4M884 110h-6M775 65l4 4M756 110h6"/></g>
       <!-- Armablage -->
       <rect x="800" y="548" width="34" height="14" rx="5" fill="#0c0c0d"/><path d="M800 548q17 -16 34 0" fill="none" stroke="url(#gAlu)" stroke-width="5"/><circle cx="817" cy="566" r="9" fill="url(#gKnob)"/>
-      <!-- Pitch -->
-      <rect x="932" y="330" width="16" height="340" rx="8" fill="#08080a"/>
-      <g stroke="rgba(255,255,255,.22)" stroke-width="2"><path d="M906 345h14M906 385h10M906 425h10M906 465h10M906 500h18M906 535h10M906 575h10M906 615h10M906 655h14"/></g>
-      <rect x="914" y="488" width="52" height="26" rx="4" fill="url(#gAlu)"/><path d="M918 501h44" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
-      <circle cx="940" cy="700" r="4" fill="#163b1a"/><circle cx="940" cy="700" r="4" fill="#38ff6a" opacity=".85"/>
     </svg>
 
-    <div id="platter"><div id="rec"><div id="lbl"></div></div></div>
+    <div id="platter"><div id="rec"><div id="lbl"><svg viewBox="0 0 200 200" class="lring" aria-hidden="true"><defs><path id="lp" d="M100,100 m-81,0 a81,81 0 1,1 162,0 a81,81 0 1,1 -162,0"/></defs>
+      <circle cx="100" cy="100" r="91" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="18"/><circle cx="100" cy="100" r="81" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>
+      <text font-family="Manrope,sans-serif" font-size="10" font-weight="800" fill="rgba(255,255,255,.88)" letter-spacing="1.2"><textPath href="#lp" id="lblText">SIDE A · 33⅓ RPM · STEREO</textPath></text></svg></div></div></div>
     <div id="sheen"></div>
     <div id="spindle" style="left:39%;top:50%"></div>
 
@@ -278,7 +306,7 @@ const LEAD=450; // Lyrics etwas früher zeigen, Spotify meldet die Position leic
 // ---------- Zustand und weiche Uhr ----------
 // Spotify meldet die Position nur alle paar Sekunden und manchmal leicht veraltet.
 // Die Uhr läuft lokal weiter und wird nur sanft nachgestellt, damit nichts hängt oder springt.
-const S={playing:false,dur:0,key:'',title:'',rgb:null,base:0,at:performance.now(),adj:0,adjAt:0,lifted:true};
+const S={rpm:+store.get('rpm')||33,vol:null,supVol:true,shuffle:false,playing:false,dur:0,key:'',title:'',rgb:null,base:0,at:performance.now(),adj:0,adjAt:0,lifted:true};
 function now(){
   if(!S.playing)return S.base;
   const p=performance.now();
@@ -297,6 +325,7 @@ function setTrack(t){
   if(t.key===S.key)return;S.key=t.key;S.dur=t.dur||0;S.title=t.title;S.rgb=null;E.pal=null;
   $('title').textContent=t.title;$('artist').textContent=t.artist;
   $('etitle').innerHTML=`${esc(t.title)} <span>· ${esc(t.artist)}</span>`;
+  $('lblText').textContent=(t.title+' · '+t.artist+' · SIDE A · 33⅓ RPM · ').toUpperCase().slice(0,70);
   $('lbl').style.backgroundImage=t.cover?`url("${t.cover.replace(/"/g,'%22')}")`:'none';
   document.title=t.title+' · Plattenspieler';tint(t.cover);loadLyrics(t);
 }
@@ -309,7 +338,7 @@ function tint(src){
     document.documentElement.style.setProperty('--tint',`rgb(${r/n|0},${g/n|0},${b/n|0})`)}catch(e){}};
   im.src=src;
 }
-function setPlaying(p){S.playing=p;document.body.classList.toggle('playing',p);if(p)S.lifted=false;
+function setPlaying(p){S.playing=p;document.body.classList.toggle('playing',p);if(p)S.lifted=false;setTimeout(hw);
   $('eppi').setAttribute('d',p?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z')}
 
 // ---------- Lyrics (lrclib.net, kostenlos) ----------
@@ -343,7 +372,7 @@ const armTarget=()=>{
 function frame(t){
   const dt=Math.min(64,t-last);last=t;
   spin+=((S.playing&&!S.lifted?1:0)-spin)*Math.min(1,dt/(S.playing?420:900));   // Anlaufen und Auslaufen
-  ang=(ang+dt*.2*spin)%360;                                                          // 33⅓ U/min
+  ang=(ang+dt*(S.rpm===45?.27:.2)*spin)%360;                                          // 33⅓ bzw. 45 U/min
   $('platter').style.transform=`rotate(${ang}deg)`;
   const tg=armTarget();armA+=dragA!=null?(tg-armA):(tg-armA)*Math.min(1,dt/260);
   $('arm').setAttribute('transform',`translate(${PIV.x} ${PIV.y}) rotate(${armA.toFixed(2)})`);
@@ -377,6 +406,33 @@ async function togglePlay(){
   const p=!S.playing;syncClock(now(),p,true);setPlaying(p);
   await sp(p?'/me/player/play':'/me/player/pause','PUT');after()}
 $('startBtn').addEventListener('click',togglePlay);
+
+// ---------- Bedienteile am Plattenspieler ----------
+const svgY=e=>svgPt(e).y;
+function hw(){
+  $('led33').setAttribute('opacity',S.playing&&S.rpm===33?1:0);$('led45').setAttribute('opacity',S.playing&&S.rpm===45?1:0);
+  $('shufMark').setAttribute('transform',`rotate(${S.shuffle?40:-40} 922 92)`);$('shufLed').setAttribute('fill',S.shuffle?'#38ff6a':'#163b1a');
+  $('cueLever').style.transform=S.playing?'none':'translateY(-9px)';
+  if(volDrag==null&&S.vol!=null)$('volKnob').setAttribute('transform',`translate(0 ${(655-S.vol*3.1-500).toFixed(1)})`);
+  $('vol').style.opacity=S.supVol?1:.45}
+const setRpm=r=>{S.rpm=r;store.set('rpm',r);hw()};
+$('b33').addEventListener('click',()=>setRpm(33));$('b45').addEventListener('click',()=>setRpm(45));
+$('cue').addEventListener('click',togglePlay);
+$('shuf').addEventListener('click',async()=>{if(!tok.r)return openSetup();S.shuffle=!S.shuffle;hw();toast(S.shuffle?'Shuffle an':'Shuffle aus');
+  if(!await sp('/me/player/shuffle','PUT',{state:S.shuffle})){S.shuffle=!S.shuffle;hw()}});
+// Lautstärke: Regler ziehen, Spotify bekommt den Wert beim Loslassen und zwischendurch alle 300 ms
+let volDrag=null,volSent=0,volT;
+const volAt=e=>clamp(Math.round((655-svgY(e))/3.1),0,100);
+function volShow(v){$('volKnob').setAttribute('transform',`translate(0 ${(655-v*3.1-500).toFixed(1)})`)}
+async function volSend(v,final){
+  if(!S.supVol){if(final)toast('Dieses Abspielgerät lässt die Lautstärke nicht von außen ändern');return}
+  volSent=performance.now();const r=await sp('/me/player/volume','PUT',{volume_percent:v});
+  if(r){S.vol=v;cmdAt=performance.now()}else if(final){toast('Lautstärke ging gerade nicht');hw()}}
+$('vol').addEventListener('pointerdown',e=>{if(!tok.r)return openSetup();e.preventDefault();$('vol').setPointerCapture(e.pointerId);volDrag=volAt(e);volShow(volDrag)});
+$('vol').addEventListener('pointermove',e=>{if(volDrag==null)return;volDrag=volAt(e);volShow(volDrag);
+  if(performance.now()-volSent>300){clearTimeout(volT);volSend(volDrag,false)}});
+const volEnd=()=>{if(volDrag==null)return;const v=volDrag;volDrag=null;toast('Lautstärke '+v+' %');volSend(v,true)};
+$('vol').addEventListener('pointerup',volEnd);$('vol').addEventListener('pointercancel',volEnd);
 $('next').onclick=()=>sp('/me/player/next','POST').then(after);
 $('prev').onclick=()=>sp('/me/player/previous','POST').then(after);
 // ---------- Lyric-Edit ----------
@@ -395,12 +451,19 @@ const PALS=[
   {n:'Bordeaux',d:'#2e0a0c',l:'#f1d9b5'},{n:'Schwarz-Weiß',d:'#0e0e0e',l:'#f2f0eb'},{n:'Rost',d:'#38160a',l:'#f3d8b4'},
   {n:'Sand',d:'#2b1d14',l:'#e8d2ac'},{n:'Oliv',d:'#25260f',l:'#ece3c3'},{n:'Wald',d:'#13261b',l:'#e8e0c8'},
   {n:'Petrol',d:'#0d2a2c',l:'#efe1c6'},{n:'Navy',d:'#0f1a2e',l:'#e9dcc4'},{n:'Pflaume',d:'#2a1430',l:'#ecd6d6'}];
+// Passende Looks je Cover-Farbe. Jeder Song bekommt automatisch einen davon, möglichst nicht derselbe wie beim Song davor.
+const FAM=[[0,8,2],[2,3,0],[3,4,2],[4,5,3],[5,4,6],[6,7,5],[7,6,8],[8,7,0]];
 function autoPal(){
+  const saved=store.get('pal_auto_'+S.key);if(saved!=null&&PALS[+saved])return +saved;
   if(!S.rgb)return 0;const [h,s,l]=rgb2hsl(...S.rgb);
-  if(s<.16||(l<.16&&s<.35)||l>.9)return 1;                 // graue, sehr dunkle oder helle Cover: Schwarz-Weiß
-  return h<20||h>=345?0:h<40?2:h<65?3:h<90?4:h<160?5:h<200?6:h<255?7:8}
+  let pick;
+  if(s<.16||(l<.16&&s<.35)||l>.9)pick=1;                    // graue, sehr dunkle oder helle Cover: Schwarz-Weiß
+  else{const f=FAM[h<20||h>=345?0:h<40?1:h<65?2:h<90?3:h<160?4:h<200?5:h<255?6:7],last=+store.get('pal_last');
+    pick=f[hash(S.key)%f.length];if(pick===last)pick=f[(f.indexOf(pick)+1)%f.length]}
+  store.set('pal_auto_'+S.key,pick);store.set('pal_last',pick);return pick}
 function palette(){
   if(E.pal)return E.pal;const o=store.get('pal_'+S.key);
+  if(!S.rgb&&o==null)return PALS[0];
   return E.pal=PALS[o!=null&&PALS[+o]?+o:autoPal()]}
 function setLook(k){ // 0: dunkler Hintergrund, 1: heller Hintergrund
   const p=palette(),dark=!(k&1),ed=$('edit');
@@ -506,7 +569,10 @@ async function poll(){
         S.dur=it.duration_ms;
         if(fresh||changed)syncClock((j.progress_ms||0)+(j.is_playing?(t1-t0)/2:0),!!j.is_playing,changed)}
       if(fresh)setPlaying(!!j.is_playing);
-      if(j.device?.id)store.set('sp_dev',j.device.id)}
+      if(j.device?.id)store.set('sp_dev',j.device.id);
+      if(fresh&&j.device){S.supVol=j.device.supports_volume!==false;if(j.device.volume_percent!=null&&volDrag==null)S.vol=j.device.volume_percent}
+      if(fresh&&typeof j.shuffle_state==='boolean')S.shuffle=j.shuffle_state;
+      hw()}
     else if(r.status===204){if(performance.now()-cmdAt>1800)setPlaying(false);
       if(!S.key){$('title').textContent='Keine Platte';$('artist').textContent='Starte Spotify auf dem Abspielgerät'}}
     else if(r.status===401)store.set('sp_exp',0);
