@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <title>Plattenspieler</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@700;800&family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Share+Tech+Mono&family=Syne:wght@700;800&family=Manrope:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#0b0b0c;--ink:#f3f1ec;--mut:rgba(243,241,236,.55);--tint:#3a3440}
 [hidden]{display:none!important}
@@ -21,21 +21,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* Raum */
-#room{position:fixed;inset:0;background:
+#room{display:none;position:fixed;inset:0;background:
   radial-gradient(60% 55% at 50% 45%,color-mix(in srgb,var(--tint) 38%,transparent),transparent 75%),
   radial-gradient(120% 90% at 50% 30%,#18181b,#070708 75%);transition:background 1.5s}
 #main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:calc(env(safe-area-inset-top,0px) + 24px) max(4vw,16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(4vw,16px,env(safe-area-inset-left,0px))}
+  padding:calc(env(safe-area-inset-top,0px) + 1.5vh) max(1.5vw,8px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 1.5vh) max(1.5vw,8px,env(safe-area-inset-left,0px))}
 
 /* Plattenspieler: alles im Koordinatensystem 1000 × 760 */
-#tt{position:relative;width:min(100%,calc((100vh - 170px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 1000 / 760),1150px);aspect-ratio:1000/760;flex:none;
-  filter:drop-shadow(0 40px 50px rgba(0,0,0,.65))}
+#tt{position:relative;z-index:0;width:min(100%,calc((100dvh - 170px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 1000 / 760),1150px);aspect-ratio:1000/900;flex:none}
+
 #tt svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#platter{position:absolute;left:5.5%;top:5.921%;width:67%;height:88.158%;border-radius:50%;will-change:transform;
+#platter{position:absolute;left:5.5%;top:5%;width:67%;height:74.444%;border-radius:50%;will-change:transform;
   background:
     radial-gradient(circle,transparent 0 89.4%,rgba(0,0,0,.5) 89.6%,transparent 90.4%,rgba(255,255,255,.18) 98.6%,rgba(0,0,0,.6) 100%),
-    repeating-conic-gradient(#a2a2a8 0 .55deg,#47474c .55deg 1.25deg);
+    var(--rim);
   box-shadow:0 6px 18px rgba(0,0,0,.7)}
+#tt{--rim:radial-gradient(circle,#a6a6ac 0 93%,#7d7d83 97%,#55555b 100%)}
+body.s-wood #basesvg>g>text{fill:#d8c4ae;opacity:.75}
+body.s-black #tt{--rim:repeating-conic-gradient(#a2a2a8 0 .55deg,#47474c .55deg 1.25deg)}
+#rimsheen{position:absolute;left:5.5%;top:5%;width:67%;height:74.444%;border-radius:50%;pointer-events:none;
+  -webkit-mask:radial-gradient(circle,transparent 0 89.6%,#000 90%);mask:radial-gradient(circle,transparent 0 89.6%,#000 90%);
+  background:conic-gradient(from 290deg,rgba(255,255,255,0) 0,rgba(255,255,255,.55) 25deg,rgba(255,255,255,0) 60deg 170deg,rgba(255,255,255,.35) 205deg,rgba(255,255,255,0) 240deg),
+    linear-gradient(160deg,rgba(255,255,255,.1),rgba(0,0,0,.35))}
+.skin{display:none}body.s-wood #woodBody,body.s-black #blackBody,body.s-silver #silverBody,body.s-white #whiteBody{display:inline}
+body.s-silver #basesvg>g>text,body.s-white #basesvg>g>text{fill:#3a3a40;opacity:.8}
+#dT,#dA,#dN{text-transform:uppercase}
+.seg2{display:flex;background:#111;border-radius:12px;padding:4px;gap:4px}
+.seg2 button{flex:1;padding:10px;border-radius:9px;font-weight:700;color:var(--mut)}
+.seg2 button.on{background:#2c2c31;color:var(--ink)}
 #rec{position:absolute;inset:5.224%;border-radius:50%;overflow:hidden;
   background:
     radial-gradient(circle,transparent 0 33.6%,#0c0c0d 33.8% 41%,transparent 41.4%),
@@ -47,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 #lbl .lring{position:absolute;inset:0;width:100%;height:100%}
 #lbl::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 8%,rgba(0,0,0,.25) 9%,transparent 11%)}
 #spindle{position:absolute;left:50%;top:50%;width:2.4%;height:2.4%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9a9aa0 55%,#4a4a50);box-shadow:0 1px 3px rgba(0,0,0,.8);z-index:2}
-#sheen{position:absolute;left:5.5%;top:5.921%;width:67%;height:88.158%;border-radius:50%;pointer-events:none;
+#sheen{position:absolute;left:5.5%;top:5%;width:67%;height:74.444%;border-radius:50%;pointer-events:none;
   -webkit-mask:radial-gradient(circle,#000 0 89.4%,transparent 89.6%);mask:radial-gradient(circle,#000 0 89.4%,transparent 89.6%);
   background:conic-gradient(from 300deg,transparent 0 8deg,rgba(255,255,255,.13) 20deg,rgba(255,255,255,.03) 34deg,transparent 46deg 180deg,rgba(255,255,255,.09) 200deg,rgba(255,255,255,.02) 214deg,transparent 226deg)}
 #armsvg{pointer-events:none}#armhit{cursor:grab;touch-action:none;pointer-events:stroke}
@@ -60,7 +73,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 #cueLever{transition:transform .25s}
 
 /* Info-Zeile */
-#info{width:min(100%,1150px);display:flex;align-items:center;gap:14px;margin-top:22px;flex:none}
+#info{width:min(100%,1150px);display:flex;align-items:center;gap:14px;margin-top:20px;flex:none}
 #meta{flex:1}
 #title{font-weight:800;font-size:clamp(17px,2vw,22px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #artist{color:var(--mut);font-size:clamp(14px,1.5vw,16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -69,7 +82,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 .ib svg{width:22px;height:22px;fill:currentColor}
 .pill{height:46px;padding:0 18px 0 14px;border-radius:24px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);font-weight:700;font-size:15px;flex:none}
 .pill svg{width:20px;height:20px;fill:currentColor}
-#gear{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(2vw,10px);opacity:.35;z-index:5}
+#gear{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);right:max(1vw,6px);opacity:.3;z-index:5;color:#000}
+body.s-black #gear{color:#fff}
 @media (max-width:640px){.pill span{display:none}.pill{padding:0 13px}}
 
 /* Suche */
@@ -146,7 +160,7 @@ a{color:var(--ink)}
 <div id="main">
   <div id="tt">
     <!-- Gehäuse und feste Teile -->
-    <svg viewBox="0 0 1000 760" id="basesvg">
+    <svg viewBox="0 0 1000 900" id="basesvg">
       <defs>
         <linearGradient id="gPl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25252a"/><stop offset=".55" stop-color="#17171a"/><stop offset="1" stop-color="#0f0f11"/></linearGradient>
         <linearGradient id="gAlu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f2f4"/><stop offset=".45" stop-color="#a9a9b0"/><stop offset=".7" stop-color="#d6d6db"/><stop offset="1" stop-color="#8c8c93"/></linearGradient>
@@ -156,18 +170,29 @@ a{color:var(--ink)}
         <radialGradient id="gKnob" cx=".35" cy=".3"><stop offset="0" stop-color="#fafafa"/><stop offset=".6" stop-color="#a5a5ac"/><stop offset="1" stop-color="#5d5d63"/></radialGradient>
         <linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
         <pattern id="pBrush" width="6" height="760" patternUnits="userSpaceOnUse"><rect width="6" height="760" fill="none"/><path d="M1 0v760" stroke="#fff" stroke-opacity=".018" stroke-width="1"/><path d="M4 0v760" stroke="#000" stroke-opacity=".05" stroke-width="1"/></pattern>
+        <linearGradient id="gWood" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#5b3520"/><stop offset=".35" stop-color="#43261a"/><stop offset=".7" stop-color="#55311d"/><stop offset="1" stop-color="#3a2014"/></linearGradient>
+        <filter id="fGrain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.0022 0.085" numOctaves="4" seed="11" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 .13  0 0 0 0 .065  0 0 0 0 .03  2.2 0 0 0 -.9" result="dark"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.003 0.3" numOctaves="2" seed="4" result="n2"/>
+          <feColorMatrix in="n2" type="matrix" values="0 0 0 0 .62  0 0 0 0 .4  0 0 0 0 .24  1.1 0 0 0 -.62" result="light"/>
+          <feMerge result="m"><feMergeNode in="dark"/><feMergeNode in="light"/></feMerge><feComposite in="m" in2="SourceGraphic" operator="in"/></filter>
+        <linearGradient id="gVarnish" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+        <linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d9dc"/><stop offset=".5" stop-color="#b3b3b8"/><stop offset="1" stop-color="#98989e"/></linearGradient>
+        <pattern id="pBrushS" width="5" height="900" patternUnits="userSpaceOnUse"><path d="M1 0v900" stroke="#fff" stroke-opacity=".12" stroke-width="1"/><path d="M3.5 0v900" stroke="#000" stroke-opacity=".06" stroke-width="1"/></pattern>
+        <linearGradient id="gWhite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f4ef"/><stop offset=".6" stop-color="#e6e3dc"/><stop offset="1" stop-color="#d3cfc6"/></linearGradient>
+        <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1312"/><stop offset="1" stop-color="#040606"/></linearGradient>
         <g id="screw"><circle r="6" fill="#0b0b0c"/><circle r="4.5" fill="url(#gKnob)"/><path d="M-3 -1.5L3 1.5" stroke="#333" stroke-width="1.4"/></g>
       </defs>
       <!-- Gehäuse -->
-      <rect x="0" y="0" width="1000" height="760" rx="30" fill="url(#gPl)"/>
-      <rect x="0" y="0" width="1000" height="760" rx="30" fill="url(#pBrush)"/>
-      <rect x="0" y="0" width="1000" height="760" rx="30" fill="url(#gSheen)"/>
-      <rect x="1.5" y="1.5" width="997" height="757" rx="29" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/>
-      <rect x="8" y="8" width="984" height="744" rx="24" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="2"/>
-      <!-- Scharniere der Staubschutzhaube -->
-      <rect x="120" y="-6" width="90" height="20" rx="4" fill="#0c0c0d"/><rect x="128" y="-4" width="74" height="12" rx="3" fill="#2a2a2e"/>
-      <rect x="560" y="-6" width="90" height="20" rx="4" fill="#0c0c0d"/><rect x="568" y="-4" width="74" height="12" rx="3" fill="#2a2a2e"/>
-      <use href="#screw" x="26" y="26"/><use href="#screw" x="974" y="26"/><use href="#screw" x="974" y="734"/><use href="#screw" x="26" y="734"/>
+      <rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gPl)"/>
+      <g id="blackBody" class="skin"><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#pBrush)"/><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gSheen)"/></g>
+      <g id="woodBody" class="skin"><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gWood)"/><rect class="full" x="0" y="0" width="1000" height="900" fill="#000" filter="url(#fGrain)"/>
+        <rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gVarnish)"/></g>
+      <g id="silverBody" class="skin"><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gSilver)"/><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#pBrushS)"/><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gSheen)"/></g>
+      <g id="whiteBody" class="skin"><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gWhite)"/><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gVarnish)" opacity=".6"/></g>
+      <!-- Trennfuge zur Bedienleiste -->
+      <path id="sep1" d="M8 764H992" stroke="rgba(0,0,0,.6)" stroke-width="3"/><path id="sep2" d="M8 767H992" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>
+      <use href="#screw" class="scr" x="26" y="26"/><use href="#screw" class="scr" x="974" y="26"/><use href="#screw" class="scr" x="974" y="874"/><use href="#screw" class="scr" x="26" y="874"/>
       <circle cx="390" cy="380" r="352" fill="url(#gWell)"/>
       <!-- Stroboskop-Lampe -->
       <circle cx="78" cy="600" r="70" fill="url(#gLamp)" id="lamp" opacity="0"/>
@@ -200,6 +225,29 @@ a{color:var(--ink)}
           <g id="volKnob" transform="translate(0 0)"><rect x="912" y="488" width="56" height="26" rx="4" fill="#0b0b0c"/><rect x="914" y="488" width="52" height="24" rx="4" fill="url(#gAlu)"/><path d="M918 500h44" stroke="rgba(0,0,0,.35)" stroke-width="2"/></g></g>
         <circle cx="940" cy="700" r="4" fill="#163b1a"/><circle id="pwrLed" cx="940" cy="700" r="4" fill="#38ff6a" opacity=".85"/>
       </g>
+      <!-- Bedienleiste: Display + Tasten -->
+      <g id="panel2">
+        <rect x="36" y="786" width="500" height="92" rx="10" fill="#020303"/>
+        <rect x="40" y="790" width="492" height="84" rx="8" fill="url(#gGlass)" stroke="rgba(255,255,255,.06)"/>
+        <g font-family="'Share Tech Mono',ui-monospace,monospace" fill="#8ff5d2" style="pointer-events:none">
+          <text id="dT" x="58" y="822" font-size="25">KEINE PLATTE</text>
+          <text id="dA" x="58" y="845" font-size="17" opacity=".7">TONARM AUF DIE PLATTE ZIEHEN</text>
+          <text id="dN" x="58" y="864" font-size="13" opacity=".5"></text>
+          <text id="dTime" x="516" y="822" font-size="19" text-anchor="end" opacity=".85">0:00</text>
+          <text id="dSt" x="516" y="845" font-size="15" text-anchor="end" opacity=".7">■</text>
+        </g>
+        <rect x="40" y="790" width="492" height="30" rx="8" fill="#fff" opacity=".035" pointer-events="none"/>
+        <g class="btn3d key" id="pPrev"><rect x="562" y="788" width="80" height="88" rx="10" fill="#0b0b0c"/><rect class="cap" x="565" y="790" width="74" height="82" rx="8" fill="url(#gKey)" stroke="rgba(255,255,255,.08)"/>
+          <path transform="translate(590 819) scale(1)" d="M2 2h4v20H2zM24 2v20L8 12z" fill="#c9c9cf"/></g>
+        <g class="btn3d key" id="pPlay"><rect x="654" y="788" width="112" height="88" rx="10" fill="#0b0b0c"/><rect class="cap" x="657" y="790" width="106" height="82" rx="8" fill="url(#gKey)" stroke="rgba(255,255,255,.08)"/>
+          <path id="pPlayIcon" transform="translate(697 817)" d="M2 1v26l22-13z" fill="#e9e9ee"/></g>
+        <g class="btn3d key" id="pNext"><rect x="778" y="788" width="80" height="88" rx="10" fill="#0b0b0c"/><rect class="cap" x="781" y="790" width="74" height="82" rx="8" fill="url(#gKey)" stroke="rgba(255,255,255,.08)"/>
+          <path transform="translate(804 819)" d="M20 2h4v20h-4zM2 2v20l16-10z" fill="#c9c9cf"/></g>
+        <g font-family="Manrope,sans-serif" font-weight="800" font-size="11" letter-spacing="1.2" text-anchor="middle" fill="#9a9aa1">
+          <g class="btn3d key" id="pFind"><rect x="872" y="788" width="96" height="40" rx="8" fill="#0b0b0c"/><rect class="cap" x="875" y="790" width="90" height="35" rx="6" fill="url(#gKey)" stroke="rgba(255,255,255,.08)"/><text x="920" y="812">SUCHEN</text></g>
+          <g class="btn3d key" id="pLyr"><rect x="872" y="836" width="96" height="40" rx="8" fill="#0b0b0c"/><rect class="cap" x="875" y="838" width="90" height="35" rx="6" fill="url(#gKey)" stroke="rgba(255,255,255,.08)"/><text x="920" y="860">LYRICS</text></g>
+        </g>
+      </g>
       <!-- Tonarm-Basis -->
       <circle cx="820" cy="110" r="70" fill="#0c0c0d"/><circle cx="820" cy="110" r="64" fill="url(#gAlu)"/><circle cx="820" cy="110" r="50" fill="#1b1b1e"/><circle cx="820" cy="110" r="50" fill="none" stroke="rgba(255,255,255,.12)"/>
       <g stroke="rgba(255,255,255,.35)" stroke-width="1.5"><path d="M820 46v6M865 65l-4 4M884 110h-6M775 65l4 4M756 110h6"/></g>
@@ -210,11 +258,12 @@ a{color:var(--ink)}
     <div id="platter"><div id="rec"><div id="lbl"><svg viewBox="0 0 200 200" class="lring" aria-hidden="true"><defs><path id="lp" d="M100,100 m-81,0 a81,81 0 1,1 162,0 a81,81 0 1,1 -162,0"/></defs>
       <circle cx="100" cy="100" r="91" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="18"/><circle cx="100" cy="100" r="81" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>
       <text font-family="Manrope,sans-serif" font-size="10" font-weight="800" fill="rgba(255,255,255,.88)" letter-spacing="1.2"><textPath href="#lp" id="lblText">SIDE A · 33⅓ RPM · STEREO</textPath></text></svg></div></div></div>
+    <div id="rimsheen"></div>
     <div id="sheen"></div>
-    <div id="spindle" style="left:39%;top:50%"></div>
+    <div id="spindle" style="left:39%;top:42.222%"></div>
 
     <!-- Tonarm -->
-    <svg viewBox="0 0 1000 760" id="armsvg">
+    <svg viewBox="0 0 1000 900" id="armsvg">
       <g id="armShadow" transform="translate(834 128) rotate(0)" opacity=".38">
         <path d="M0 -90v90C16 170 -26 320 -10 445" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round"/>
         <path d="M-28 450L10 442L20 530L-16 536Z" fill="#000"/>
@@ -228,19 +277,13 @@ a{color:var(--ink)}
         <path d="M-28 450L10 442L20 530L-16 536Z" fill="#232326" stroke="url(#gAlu)" stroke-width="3"/>
         <rect x="-12" y="488" width="22" height="34" rx="3" fill="#0c0c0d" transform="rotate(-6 0 505)"/>
         <path d="M14 470L50 460" stroke="url(#gAlu)" stroke-width="5" stroke-linecap="round"/>
+        <g stroke-width="2" fill="none"><path d="M-8 452l-3 30" stroke="#d33"/><path d="M-3 451l-1 31" stroke="#3a3"/><path d="M2 450l1 31" stroke="#ddd"/><path d="M7 449l3 31" stroke="#36d"/></g>
         <circle cx="0" cy="0" r="32" fill="url(#gAlu)"/><circle cx="0" cy="0" r="20" fill="#1c1c1f"/><circle cx="0" cy="0" r="9" fill="url(#gKnob)"/>
         <path id="armhit" d="M0 -110v110C16 170 -26 320 -10 445L5 520" fill="none" stroke="transparent" stroke-width="90" stroke-linecap="round" pointer-events="stroke"/>
       </g>
     </svg>
   </div>
 
-  <div id="info">
-    <div id="meta"><div id="title">Keine Platte</div><div id="artist">Zieh den Tonarm auf die Platte</div></div>
-    <button class="ib" id="prev" aria-label="Vorheriger Song"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-    <button class="ib" id="next" aria-label="Nächster Song"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-    <button class="pill" id="find"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg><span>Song suchen</span></button>
-    <button class="pill" id="editbtn"><svg viewBox="0 0 24 24"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8zM18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>Lyrics</span></button>
-  </div>
 </div>
 
 <button class="ib" id="gear" aria-label="Einrichtung"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
@@ -266,6 +309,8 @@ a{color:var(--ink)}
     <button class="btn" id="login">Verbinden</button>
     <button class="btn g" id="logout" hidden>Abmelden</button>
     <div id="status"></div>
+    <label>Gehäuse</label>
+    <div class="seg2" id="skins"><button data-s="wood">Holz</button><button data-s="black">Schwarz</button><button data-s="silver">Silber</button><button data-s="white">Weiß</button></div>
     <p style="margin-top:16px">Die Musik spielt die Spotify-App, zum Beispiel auf dem Handy an der Box. Hier wird nur angezeigt und gesteuert.</p>
     <button class="btn g" id="close" style="width:100%">Fertig</button>
   </div>
@@ -306,7 +351,7 @@ const LEAD=450; // Lyrics etwas früher zeigen, Spotify meldet die Position leic
 // ---------- Zustand und weiche Uhr ----------
 // Spotify meldet die Position nur alle paar Sekunden und manchmal leicht veraltet.
 // Die Uhr läuft lokal weiter und wird nur sanft nachgestellt, damit nichts hängt oder springt.
-const S={rpm:+store.get('rpm')||33,vol:null,supVol:true,shuffle:false,playing:false,dur:0,key:'',title:'',rgb:null,base:0,at:performance.now(),adj:0,adjAt:0,lifted:true};
+const S={artist:'',next:'',rpm:+store.get('rpm')||33,vol:null,supVol:true,shuffle:false,playing:false,dur:0,key:'',title:'',rgb:null,base:0,at:performance.now(),adj:0,adjAt:0,lifted:true};
 function now(){
   if(!S.playing)return S.base;
   const p=performance.now();
@@ -323,7 +368,7 @@ function syncClock(est,playing,hard){
 // ---------- Anzeige ----------
 function setTrack(t){
   if(t.key===S.key)return;S.key=t.key;S.dur=t.dur||0;S.title=t.title;S.rgb=null;E.pal=null;
-  $('title').textContent=t.title;$('artist').textContent=t.artist;
+  S.artist=t.artist;S.next='';disp();upNext();
   $('etitle').innerHTML=`${esc(t.title)} <span>· ${esc(t.artist)}</span>`;
   $('lblText').textContent=(t.title+' · '+t.artist+' · SIDE A · 33⅓ RPM · ').toUpperCase().slice(0,70);
   $('lbl').style.backgroundImage=t.cover?`url("${t.cover.replace(/"/g,'%22')}")`:'none';
@@ -377,7 +422,7 @@ function frame(t){
   const tg=armTarget();armA+=dragA!=null?(tg-armA):(tg-armA)*Math.min(1,dt/260);
   $('arm').setAttribute('transform',`translate(${PIV.x} ${PIV.y}) rotate(${armA.toFixed(2)})`);
   $('armShadow').setAttribute('transform',`translate(${PIV.x+14} ${PIV.y+18}) rotate(${armA.toFixed(2)})`);
-  if(E.on)tickEdit();
+  if(E.on)tickEdit();else dispTick();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -433,8 +478,22 @@ $('vol').addEventListener('pointermove',e=>{if(volDrag==null)return;volDrag=volA
   if(performance.now()-volSent>300){clearTimeout(volT);volSend(volDrag,false)}});
 const volEnd=()=>{if(volDrag==null)return;const v=volDrag;volDrag=null;toast('Lautstärke '+v+' %');volSend(v,true)};
 $('vol').addEventListener('pointerup',volEnd);$('vol').addEventListener('pointercancel',volEnd);
-$('next').onclick=()=>sp('/me/player/next','POST').then(after);
-$('prev').onclick=()=>sp('/me/player/previous','POST').then(after);
+const nextTrack=()=>sp('/me/player/next','POST').then(after),prevTrack=()=>sp('/me/player/previous','POST').then(after);
+$('pNext').addEventListener('click',nextTrack);$('pPrev').addEventListener('click',prevTrack);$('pPlay').addEventListener('click',togglePlay);
+$('pFind').addEventListener('click',()=>openSearch());$('pLyr').addEventListener('click',()=>openEdit());
+// Display: Titel, Künstler, Als Nächstes, Zeit
+function fitText(el,txt,max){el.textContent=txt;if(!el.getComputedTextLength)return;let t=txt;
+  try{while(t.length>3&&el.getComputedTextLength()>max){t=t.slice(0,-1);el.textContent=t.trimEnd()+'…'}}catch(e){}}
+function disp(){if(!S.key)return;fitText($('dT'),S.title,370);fitText($('dA'),S.artist||'',370);fitText($('dN'),S.next?'Als Nächstes ▸ '+S.next:'',440)}
+const fitDisp=()=>{if(S.key)disp()};
+let qAt=0;
+async function upNext(){qAt=performance.now();const j=await sp('/me/player/queue');const n=j?.queue?.[0];
+  S.next=n?n.name+' – '+(n.artists||[]).map(a=>a.name).join(', '):'';disp()}
+let lastSec=-1;
+function dispTick(){const sec=Math.floor(now()/1000);if(sec!==lastSec){lastSec=sec;$('dTime').textContent=S.key?fmt(now()):'0:00'}
+  $('dSt').textContent=S.playing?'▶':(S.key?'❚❚':'■');
+  $('pPlayIcon').setAttribute('d',S.playing?'M4 1h7v26H4zM15 1h7v26h-7z':'M2 1v26l22-13z');
+  if(S.key&&performance.now()-qAt>15000)upNext()}
 // ---------- Lyric-Edit ----------
 var E={on:false,idx:-9,lines:null,times:[],words:[],emph:[],view:'',base:0,cur:-1,off:+store.get('ly_off')||0,uiT:0,pal:null};
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
@@ -469,19 +528,48 @@ function setLook(k){ // 0: dunkler Hintergrund, 1: heller Hintergrund
   const p=palette(),dark=!(k&1),ed=$('edit');
   ed.style.setProperty('--ebg',dark?p.d:p.l);ed.style.setProperty('--efg',dark?p.l:p.d);
   ed.style.setProperty('--estar',dark&&p.n==='Schwarz-Weiß'?'rgba(242,240,235,.55)':'#000')}
-function isEmph(w,k,ws){
-  const c=w.replace(/[^\p{L}\p{N}]/gu,'');if(c.length<3)return false;
-  if(/[!?]["'”’)]*$/.test(w)||ws.length===1)return true;
-  if(k===ws.length-1&&ws.length<=4&&c.length>=4)return true;
-  return c.length>=7&&hash(S.key+w+k)%5===0}
+// Welche Wörter groß werden: die, die die Zeile tragen. Füllwörter nie, Wörter aus dem Songtitel fast immer,
+// das letzte inhaltliche Wort einer Zeile oft (dort liegt meist die Betonung), Hook-Wörter, die öfter vorkommen, und Ausrufe.
+const STOP=new Set(("a an the and or but if so to of in on at by for from with as is am are was were be been being do does did done have has had "+
+ "i me my mine myself you your yours he him his she her it its we us our they them their this that these those there here what who whom which "+
+ "when where why how not no yes oh ooh ah yeah yea uh hey la na da just like all can could would should will wont dont cant im ive id youre "+
+ "theyre were gonna wanna gotta got get up down out off over into than then too very really some any every one more most such own same "+
+ "ich du er sie es wir ihr mich dich mir dir uns euch mein meine dein deine sein seine unser euer der die das den dem des ein eine einen einem "+
+ "einer und oder aber wenn weil dass so zu von mit bei aus auf an in im am um für ist bin bist sind war hab habe hast hat haben nicht kein "+
+ "keine ja nein noch schon nur auch mal doch was wer wie wo wann dann denn hier da jetzt immer alles alle man").split(' '));
+const norm=w=>w.toLowerCase().replace(/[’'`]/g,'').replace(/[^\p{L}\p{N}]/gu,'');
+let EW={key:'',title:new Set(),freq:{}};
+function wordStats(lines){
+  if(EW.key===S.key+lines.length)return EW;
+  const title=new Set(S.title.replace(/\(.*?\)|\[.*?\]|\s-\s.*$/g,'').split(/\s+/).map(norm).filter(n=>n.length>2&&!STOP.has(n)));
+  const freq={};for(const l of lines)for(const w of (l.text||'').split(/\s+/)){const n=norm(w);if(n)freq[n]=(freq[n]||0)+1}
+  return EW={key:S.key+lines.length,title,freq}}
+function wScore(w,k,ws,st){
+  const n=norm(w);if(n.length<3||STOP.has(n))return 0;
+  let s=1+Math.min(n.length,10)*.25;
+  if(st.title.has(n))s+=4;
+  const f=st.freq[n]||1;if(f>=3&&f<=14)s+=1.2;
+  if(k===ws.length-1)s+=1.6;else if(k===ws.length-2)s+=.4;
+  if(/[!?]/.test(w))s+=2;
+  if(k>0&&/^\p{Lu}/u.test(w)&&!/^I\b/.test(w))s+=.8;
+  return s}
+function pickEmph(ws,lines){
+  const st=wordStats(lines),sc=ws.map((w,k)=>wScore(w,k,ws,st)),out=ws.map(()=>false);
+  if(ws.length<=2){sc.forEach((v,k)=>{if(v>0&&v===Math.max(...sc))out[k]=true});return out}
+  let best=0;sc.forEach((v,k)=>{if(v>sc[best])best=k});
+  if(sc[best]>=3.2)out[best]=true;
+  if(ws.length>=8){let b2=-1;sc.forEach((v,k)=>{if(k!==best&&Math.abs(k-best)>2&&v>=4.6&&(b2<0||v>sc[b2]))b2=k});if(b2>=0)out[b2]=true}
+  return out}
 function cut(i,lines){
   E.view='';E.cur=-1;
   if(i<0||!lines[i].text){E.words=[];E.base=0;setLook(0);
     $('ehint').textContent=!lines.length&&S.key?(LY.note||'Keine Lyrics gefunden'):'';return}
   const ws=lines[i].text.split(/\s+/).filter(Boolean),start=lines[i].t,end=lines[i+1]?lines[i+1].t:start+4000;
-  const span=Math.min((end-start)*.8,ws.length*380);
-  E.words=ws;E.times=ws.map((_,k)=>start+k*span/ws.length);
-  let n=0;E.emph=ws.map((w,k)=>n<2&&isEmph(w,k,ws)&&++n>0);
+  // Wörter nach Länge verteilen: lange Wörter brauchen beim Singen länger als kurze
+  const wt=ws.map(w=>Math.max(2,norm(w).length)+1.5),tot=wt.reduce((a,b)=>a+b,0);
+  const span=Math.min((end-start)*.85,tot*75);let acc=0;
+  E.words=ws;E.times=wt.map(x=>{const t=start+span*acc/tot;acc+=x;return t});
+  E.emph=pickEmph(ws,lines);
   const r=hash(S.key+':'+i);E.base=r%3===0?1:0;setLook(E.base);
   $('ehint').textContent=LY.synced?'':'Timing geschätzt, keine Lyrics mit Zeitstempel gefunden';
 }
@@ -574,7 +662,7 @@ async function poll(){
       if(fresh&&typeof j.shuffle_state==='boolean')S.shuffle=j.shuffle_state;
       hw()}
     else if(r.status===204){if(performance.now()-cmdAt>1800)setPlaying(false);
-      if(!S.key){$('title').textContent='Keine Platte';$('artist').textContent='Starte Spotify auf dem Abspielgerät'}}
+      if(!S.key){$('dT').textContent='KEINE PLATTE';$('dA').textContent='SPOTIFY AUF DEM ABSPIELGERÄT STARTEN'}}
     else if(r.status===401)store.set('sp_exp',0);
     else if(r.status===429){pollT=setTimeout(poll,15000);return}
   }catch(e){}
@@ -604,14 +692,14 @@ $('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
 $('res').onclick=async e=>{
   const a=e.target.closest('[data-add]'),p=e.target.closest('[data-play]');
   if(a){const t=results[a.dataset.add];if(!t||a.classList.contains('done'))return;
-    if(await sp('/me/player/queue','POST',{uri:t.uri})){a.textContent='✓ Eingereiht';a.classList.add('done');toast(`„${t.name}“ kommt als Nächstes`)}}
+    if(await sp('/me/player/queue','POST',{uri:t.uri})){a.textContent='✓ Eingereiht';a.classList.add('done');toast(`„${t.name}“ kommt als Nächstes`);setTimeout(upNext,800)}}
   if(p){const t=results[p.dataset.play];if(t&&await sp('/me/player/play','PUT',null,{uris:[t.uri]})){S.lifted=false;closeSearch();after()}}
 };
 let idleT;
 function openSearch(){if(!tok.r)return openSetup();$('search').hidden=false;$('q').value='';search('');setTimeout(()=>$('q').focus(),60);clearTimeout(idleT);idleT=setTimeout(closeSearch,90000)}
 function closeSearch(){$('search').hidden=true;$('q').blur();clearTimeout(idleT)}
 $('search').addEventListener('pointerdown',()=>{clearTimeout(idleT);idleT=setTimeout(closeSearch,90000)});
-$('find').onclick=openSearch;$('sclose').onclick=closeSearch;
+$('sclose').onclick=closeSearch;
 
 
 // ---------- Lyrics-Ansicht bedienen ----------
@@ -622,11 +710,11 @@ function openEdit(){
   const el=document.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen)?.call(el);r&&r.catch&&r.catch(()=>{})}catch(e){}
 }
 function closeEdit(){E.on=false;$('edit').hidden=true;try{document.fullscreenElement&&document.exitFullscreen?.();document.webkitFullscreenElement&&document.webkitExitFullscreen?.()}catch(e){}}
-$('editbtn').onclick=openEdit;
+
 $('edit').addEventListener('click',e=>{if(e.target.closest('.ebar'))return showUI();if($('eui').classList.contains('show')){$('eui').classList.remove('show');clearTimeout(E.uiT)}else showUI()});
 $('epal').onclick=e=>{e.stopPropagation();const cur=PALS.indexOf(palette()),n=(cur+1)%PALS.length;store.set('pal_'+S.key,n);E.pal=null;setLook(E.base);E.view='';E.cur=-1;$('epal').textContent=PALS[n].n;showUI()};
 $('eclose').onclick=e=>{e.stopPropagation();closeEdit()};
-$('epp').onclick=togglePlay;$('enext').onclick=()=>$('next').click();$('eprev').onclick=()=>$('prev').click();
+$('epp').onclick=togglePlay;$('enext').onclick=nextTrack;$('eprev').onclick=prevTrack;
 const setOff=v=>{E.off=clamp(v,-3000,3000);store.set('ly_off',E.off);$('eoff').textContent=(E.off>0?'+':E.off<0?'−':'±')+Math.abs(E.off/1000).toLocaleString('de',{maximumFractionDigits:2})+(E.off?' s':'');E.idx=-9};
 $('eminus').onclick=()=>setOff(E.off+250);$('eplus').onclick=()=>setOff(E.off-250);setOff(E.off);
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(E.on&&e.key==='Escape')closeEdit();if(e.code==='Space'){e.preventDefault();togglePlay()}});
@@ -638,6 +726,26 @@ $('gear').onclick=openSetup;$('close').onclick=()=>$('setup').hidden=true;
 $('login').onclick=login;$('logout').onclick=()=>{tok.clear();updAuth();toast('Abgemeldet')};
 $('cid').value=store.get('sp_cid')||'';$('ruri').textContent=REDIRECT;
 $('copy').onclick=()=>navigator.clipboard?.writeText(REDIRECT).then(()=>toast('Kopiert'),()=>toast('Bitte von Hand kopieren'));
+
+// Plattenspieler immer komplett ins sichtbare Bild einpassen (Safari-Leisten abgezogen)
+function fit(){
+  const m=$('main'),cs=getComputedStyle(m),vh=window.visualViewport?.height||innerHeight;
+  const W=m.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const H=vh-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const w=Math.max(220,Math.min(W,H*1000/900));$('tt').style.width=w+'px';fitDisp();requestAnimationFrame(fullPlinth)}
+// Gehäuse bis an alle Bildschirmränder ziehen
+function fullPlinth(){
+  const r=$('tt').getBoundingClientRect(),k=r.width/1000,vh=window.visualViewport?.height||innerHeight;
+  const x0=-r.left/k-2,y0=-r.top/k-2,w=innerWidth/k+4,h=vh/k+4;
+  document.querySelectorAll('#basesvg .full').forEach(e=>{e.setAttribute('x',x0);e.setAttribute('y',y0);e.setAttribute('width',w);e.setAttribute('height',h)});
+  const c=[[x0+26,y0+26],[x0+w-26,y0+26],[x0+w-26,y0+h-26],[x0+26,y0+h-26]];
+  document.querySelectorAll('#basesvg .scr').forEach((e,i)=>{e.setAttribute('x',c[i][0]);e.setAttribute('y',c[i][1])});
+  $('sep1').setAttribute('d',`M${x0} 764H${x0+w}`);$('sep2').setAttribute('d',`M${x0} 767H${x0+w}`)}
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));window.visualViewport?.addEventListener('resize',fit);
+document.fonts?.ready.then(fit);fit();
+function setBody(b){['wood','black','silver','white'].forEach(k=>document.body.classList.toggle('s-'+k,k===b));store.set('body',b);
+  document.querySelectorAll('#skins button').forEach(x=>x.classList.toggle('on',x.dataset.s===b))}
+document.querySelectorAll('#skins button').forEach(x=>x.onclick=()=>setBody(x.dataset.s));setBody(store.get('body')||'wood');
 
 // Bildschirm wach halten
 const wake=async()=>{try{await navigator.wakeLock?.request('screen')}catch(e){}};
