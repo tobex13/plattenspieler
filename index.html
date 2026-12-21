@@ -21,6 +21,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* Raum */
+#plinth{position:fixed;inset:0;background:#2a170d}
+#plinth::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent 35%,transparent 70%,rgba(0,0,0,.3))}
+body.s-wood #plinth{background:var(--wood,#4a2a18) center/cover}
+body.s-black #plinth{background:repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px,rgba(0,0,0,.06) 3px 4px,transparent 4px 6px),linear-gradient(135deg,#25252a,#17171a 55%,#0f0f11)}
+body.s-silver #plinth{background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,transparent 1px 3px,rgba(0,0,0,.06) 3px 4px,transparent 4px 5px),linear-gradient(135deg,#dcdcdf,#b3b3b8 50%,#98989e)}
+body.s-white #plinth{background:linear-gradient(135deg,#f6f4ef,#e6e3dc 60%,#d3cfc6)}
 #room{display:none;position:fixed;inset:0;background:
   radial-gradient(60% 55% at 50% 45%,color-mix(in srgb,var(--tint) 38%,transparent),transparent 75%),
   radial-gradient(120% 90% at 50% 30%,#18181b,#070708 75%);transition:background 1.5s}
@@ -31,7 +37,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 #tt{position:relative;z-index:0;width:min(100%,calc((100dvh - 170px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 1000 / 760),1150px);aspect-ratio:1000/900;flex:none}
 
 #tt svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#platter{position:absolute;left:5.5%;top:5%;width:67%;height:74.444%;border-radius:50%;will-change:transform;
+#platter{transform:translateZ(0);backface-visibility:hidden;position:absolute;left:5.5%;top:5%;width:67%;height:74.444%;border-radius:50%;will-change:transform;
   background:
     radial-gradient(circle,transparent 0 89.4%,rgba(0,0,0,.5) 89.6%,transparent 90.4%,rgba(255,255,255,.18) 98.6%,rgba(0,0,0,.6) 100%),
     var(--rim);
@@ -43,7 +49,6 @@ body.s-black #tt{--rim:repeating-conic-gradient(#a2a2a8 0 .55deg,#47474c .55deg 
   -webkit-mask:radial-gradient(circle,transparent 0 89.6%,#000 90%);mask:radial-gradient(circle,transparent 0 89.6%,#000 90%);
   background:conic-gradient(from 290deg,rgba(255,255,255,0) 0,rgba(255,255,255,.55) 25deg,rgba(255,255,255,0) 60deg 170deg,rgba(255,255,255,.35) 205deg,rgba(255,255,255,0) 240deg),
     linear-gradient(160deg,rgba(255,255,255,.1),rgba(0,0,0,.35))}
-.skin{display:none}body.s-wood #woodBody,body.s-black #blackBody,body.s-silver #silverBody,body.s-white #whiteBody{display:inline}
 body.s-silver #basesvg>g>text,body.s-white #basesvg>g>text{fill:#3a3a40;opacity:.8}
 #dT,#dA,#dN{text-transform:uppercase}
 .seg2{display:flex;background:#111;border-radius:12px;padding:4px;gap:4px}
@@ -157,6 +162,7 @@ a{color:var(--ink)}
 </head>
 <body>
 <div id="room"></div>
+<div id="plinth"></div>
 <div id="main">
   <div id="tt">
     <!-- Gehäuse und feste Teile -->
@@ -171,11 +177,6 @@ a{color:var(--ink)}
         <linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
         <pattern id="pBrush" width="6" height="760" patternUnits="userSpaceOnUse"><rect width="6" height="760" fill="none"/><path d="M1 0v760" stroke="#fff" stroke-opacity=".018" stroke-width="1"/><path d="M4 0v760" stroke="#000" stroke-opacity=".05" stroke-width="1"/></pattern>
         <linearGradient id="gWood" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#5b3520"/><stop offset=".35" stop-color="#43261a"/><stop offset=".7" stop-color="#55311d"/><stop offset="1" stop-color="#3a2014"/></linearGradient>
-        <filter id="fGrain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.0022 0.085" numOctaves="4" seed="11" result="n"/>
-          <feColorMatrix in="n" type="matrix" values="0 0 0 0 .13  0 0 0 0 .065  0 0 0 0 .03  2.2 0 0 0 -.9" result="dark"/>
-          <feTurbulence type="fractalNoise" baseFrequency="0.003 0.3" numOctaves="2" seed="4" result="n2"/>
-          <feColorMatrix in="n2" type="matrix" values="0 0 0 0 .62  0 0 0 0 .4  0 0 0 0 .24  1.1 0 0 0 -.62" result="light"/>
-          <feMerge result="m"><feMergeNode in="dark"/><feMergeNode in="light"/></feMerge><feComposite in="m" in2="SourceGraphic" operator="in"/></filter>
         <linearGradient id="gVarnish" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
         <linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d9dc"/><stop offset=".5" stop-color="#b3b3b8"/><stop offset="1" stop-color="#98989e"/></linearGradient>
         <pattern id="pBrushS" width="5" height="900" patternUnits="userSpaceOnUse"><path d="M1 0v900" stroke="#fff" stroke-opacity=".12" stroke-width="1"/><path d="M3.5 0v900" stroke="#000" stroke-opacity=".06" stroke-width="1"/></pattern>
@@ -184,12 +185,6 @@ a{color:var(--ink)}
         <g id="screw"><circle r="6" fill="#0b0b0c"/><circle r="4.5" fill="url(#gKnob)"/><path d="M-3 -1.5L3 1.5" stroke="#333" stroke-width="1.4"/></g>
       </defs>
       <!-- Gehäuse -->
-      <rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gPl)"/>
-      <g id="blackBody" class="skin"><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#pBrush)"/><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gSheen)"/></g>
-      <g id="woodBody" class="skin"><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gWood)"/><rect class="full" x="0" y="0" width="1000" height="900" fill="#000" filter="url(#fGrain)"/>
-        <rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gVarnish)"/></g>
-      <g id="silverBody" class="skin"><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gSilver)"/><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#pBrushS)"/><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gSheen)"/></g>
-      <g id="whiteBody" class="skin"><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gWhite)"/><rect class="full" x="0" y="0" width="1000" height="900" fill="url(#gVarnish)" opacity=".6"/></g>
       <!-- Trennfuge zur Bedienleiste -->
       <path id="sep1" d="M8 764H992" stroke="rgba(0,0,0,.6)" stroke-width="3"/><path id="sep2" d="M8 767H992" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>
       <use href="#screw" class="scr" x="26" y="26"/><use href="#screw" class="scr" x="974" y="26"/><use href="#screw" class="scr" x="974" y="874"/><use href="#screw" class="scr" x="26" y="874"/>
@@ -418,10 +413,9 @@ function frame(t){
   const dt=Math.min(64,t-last);last=t;
   spin+=((S.playing&&!S.lifted?1:0)-spin)*Math.min(1,dt/(S.playing?420:900));   // Anlaufen und Auslaufen
   ang=(ang+dt*(S.rpm===45?.27:.2)*spin)%360;                                          // 33⅓ bzw. 45 U/min
-  $('platter').style.transform=`rotate(${ang}deg)`;
+  $('platter').style.transform=`rotate(${ang.toFixed(2)}deg) translateZ(0)`;
   const tg=armTarget();armA+=dragA!=null?(tg-armA):(tg-armA)*Math.min(1,dt/260);
-  $('arm').setAttribute('transform',`translate(${PIV.x} ${PIV.y}) rotate(${armA.toFixed(2)})`);
-  $('armShadow').setAttribute('transform',`translate(${PIV.x+14} ${PIV.y+18}) rotate(${armA.toFixed(2)})`);
+  const aS=armA.toFixed(2);setA('arm','transform',`translate(${PIV.x} ${PIV.y}) rotate(${aS})`);setA('armShadow','transform',`translate(${PIV.x+14} ${PIV.y+18}) rotate(${aS})`);
   if(E.on)tickEdit();else dispTick();
   requestAnimationFrame(frame);
 }
@@ -454,12 +448,15 @@ $('startBtn').addEventListener('click',togglePlay);
 
 // ---------- Bedienteile am Plattenspieler ----------
 const svgY=e=>svgPt(e).y;
+const _set=new Map();   // Attribute nur schreiben, wenn sich der Wert ändert (sonst zeichnet Safari alles neu)
+function setA(id,attr,v){const k=id+'|'+attr;if(_set.get(k)===v)return;_set.set(k,v);const el=$(id);
+  if(attr==='text')el.textContent=v;else if(attr.startsWith('style.'))el.style[attr.slice(6)]=v;else el.setAttribute(attr,v)}
 function hw(){
-  $('led33').setAttribute('opacity',S.playing&&S.rpm===33?1:0);$('led45').setAttribute('opacity',S.playing&&S.rpm===45?1:0);
-  $('shufMark').setAttribute('transform',`rotate(${S.shuffle?40:-40} 922 92)`);$('shufLed').setAttribute('fill',S.shuffle?'#38ff6a':'#163b1a');
-  $('cueLever').style.transform=S.playing?'none':'translateY(-9px)';
-  if(volDrag==null&&S.vol!=null)$('volKnob').setAttribute('transform',`translate(0 ${(655-S.vol*3.1-500).toFixed(1)})`);
-  $('vol').style.opacity=S.supVol?1:.45}
+  setA('led33','opacity',S.playing&&S.rpm===33?'1':'0');setA('led45','opacity',S.playing&&S.rpm===45?'1':'0');
+  setA('shufMark','transform',`rotate(${S.shuffle?40:-40} 922 92)`);setA('shufLed','fill',S.shuffle?'#38ff6a':'#163b1a');
+  setA('cueLever','style.transform',S.playing?'none':'translateY(-9px)');
+  if(volDrag==null&&S.vol!=null)setA('volKnob','transform',`translate(0 ${(655-S.vol*3.1-500).toFixed(1)})`);
+  setA('vol','style.opacity',S.supVol?'1':'.45')}
 const setRpm=r=>{S.rpm=r;store.set('rpm',r);hw()};
 $('b33').addEventListener('click',()=>setRpm(33));$('b45').addEventListener('click',()=>setRpm(45));
 $('cue').addEventListener('click',togglePlay);
@@ -468,7 +465,7 @@ $('shuf').addEventListener('click',async()=>{if(!tok.r)return openSetup();S.shuf
 // Lautstärke: Regler ziehen, Spotify bekommt den Wert beim Loslassen und zwischendurch alle 300 ms
 let volDrag=null,volSent=0,volT;
 const volAt=e=>clamp(Math.round((655-svgY(e))/3.1),0,100);
-function volShow(v){$('volKnob').setAttribute('transform',`translate(0 ${(655-v*3.1-500).toFixed(1)})`)}
+function volShow(v){setA('volKnob','transform',`translate(0 ${(655-v*3.1-500).toFixed(1)})`)}
 async function volSend(v,final){
   if(!S.supVol){if(final)toast('Dieses Abspielgerät lässt die Lautstärke nicht von außen ändern');return}
   volSent=performance.now();const r=await sp('/me/player/volume','PUT',{volume_percent:v});
@@ -490,9 +487,9 @@ let qAt=0;
 async function upNext(){qAt=performance.now();const j=await sp('/me/player/queue');const n=j?.queue?.[0];
   S.next=n?n.name+' – '+(n.artists||[]).map(a=>a.name).join(', '):'';disp()}
 let lastSec=-1;
-function dispTick(){const sec=Math.floor(now()/1000);if(sec!==lastSec){lastSec=sec;$('dTime').textContent=S.key?fmt(now()):'0:00'}
-  $('dSt').textContent=S.playing?'▶':(S.key?'❚❚':'■');
-  $('pPlayIcon').setAttribute('d',S.playing?'M4 1h7v26H4zM15 1h7v26h-7z':'M2 1v26l22-13z');
+function dispTick(){const sec=Math.floor(now()/1000);if(sec!==lastSec){lastSec=sec;setA('dTime','text',S.key?fmt(now()):'0:00')}
+  setA('dSt','text',S.playing?'▶':(S.key?'❚❚':'■'));
+  setA('pPlayIcon','d',S.playing?'M4 1h7v26H4zM15 1h7v26h-7z':'M2 1v26l22-13z');
   if(S.key&&performance.now()-qAt>15000)upNext()}
 // ---------- Lyric-Edit ----------
 var E={on:false,idx:-9,lines:null,times:[],words:[],emph:[],view:'',base:0,cur:-1,off:+store.get('ly_off')||0,uiT:0,pal:null};
@@ -737,12 +734,23 @@ function fit(){
 function fullPlinth(){
   const r=$('tt').getBoundingClientRect(),k=r.width/1000,vh=window.visualViewport?.height||innerHeight;
   const x0=-r.left/k-2,y0=-r.top/k-2,w=innerWidth/k+4,h=vh/k+4;
-  document.querySelectorAll('#basesvg .full').forEach(e=>{e.setAttribute('x',x0);e.setAttribute('y',y0);e.setAttribute('width',w);e.setAttribute('height',h)});
   const c=[[x0+26,y0+26],[x0+w-26,y0+26],[x0+w-26,y0+h-26],[x0+26,y0+h-26]];
   document.querySelectorAll('#basesvg .scr').forEach((e,i)=>{e.setAttribute('x',c[i][0]);e.setAttribute('y',c[i][1])});
   $('sep1').setAttribute('d',`M${x0} 764H${x0+w}`);$('sep2').setAttribute('d',`M${x0} 767H${x0+w}`)}
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));window.visualViewport?.addEventListener('resize',fit);
 document.fonts?.ready.then(fit);fit();
+// Holzmaserung einmal beim Start auf ein Canvas malen und als Bild benutzen
+function makeWood(){
+  try{const W=1400,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    const g=x.createLinearGradient(0,0,W,H*.3);g.addColorStop(0,'#5b3520');g.addColorStop(.35,'#45271a');g.addColorStop(.7,'#55311d');g.addColorStop(1,'#3b2114');
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    for(let i=0;i<520;i++){const y0=rnd()*H,a=1+rnd()*6,f=.002+rnd()*.004,ph=rnd()*6.28,dark=rnd()<.72;
+      x.beginPath();for(let px=-10;px<=W+10;px+=20){const y=y0+Math.sin(px*f+ph)*a+Math.sin(px*f*3.1+ph*2)*a*.35;px<0?x.moveTo(px,y):x.lineTo(px,y)}
+      x.lineWidth=.6+rnd()*2.6;x.strokeStyle=dark?`rgba(28,13,6,${.06+rnd()*.22})`:`rgba(190,135,90,${.03+rnd()*.08})`;x.stroke()}
+    for(let i=0;i<6;i++){const y=rnd()*H,h=40+rnd()*120,gr=x.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,`rgba(20,8,3,${.08+rnd()*.12})`);gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,y,W,h)}
+    document.documentElement.style.setProperty('--wood',`url(${c.toDataURL('image/jpeg',.85)})`)}catch(e){}}
+makeWood();
 function setBody(b){['wood','black','silver','white'].forEach(k=>document.body.classList.toggle('s-'+k,k===b));store.set('body',b);
   document.querySelectorAll('#skins button').forEach(x=>x.classList.toggle('on',x.dataset.s===b))}
 document.querySelectorAll('#skins button').forEach(x=>x.onclick=()=>setBody(x.dataset.s));setBody(store.get('body')||'wood');
